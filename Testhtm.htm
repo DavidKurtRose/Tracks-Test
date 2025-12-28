@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+<body>
+<style>
+.bigtext {
+    font-size: 12px;
+}
+
+/* Links */
+a {
+    font-size: 40px;
+}
+
+/* Buttons */
+button {
+    font-size: 40px;
+    padding: 20px 30px;
+}
+
+/* Audio control bar */
+audio {
+    width: 100%;
+    height: 80px;
+}
+
+/* Video player */
+video {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Optional: remove default body margin */
+body {
+    margin: 0;
+    padding: 20px;
+}
+<style>
+/* Existing big text, maybe shrink a bit if 48px is too huge */
+.bigtext {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Make image scale to screen width and behave like a block */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 16px 0;
+}
+
+/* Make video and audio wide and visually bigger */
+video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 16px 0;
+}
+
+audio {
+    display: block;
+    width: 100%;
+    margin: 16px 0;
+    height: 64px;   /* makes the control bar larger */
+}
+
+/* Make link + button comfortably big */
+a {
+    font-size: 24px;
+}
+
+button {
+    font-size: 24px;
+    padding: 16px 24px;
+}
+
+/* General body padding + default font size */
+body {
+    margin: 0;
+    padding: 16px;
+    font-size: 18px;
+}
+</style>
+
+<header>
+  <h1>My Rich Show</h1>
+</header>
+
+<!-- Photo -->
+<img src="P1060942.JPG" alt="Photo">
+
+<p class="bigtext">
+This is a nice caption under the photo. It can span several lines 
+and be as long as you like.
+</p>
+
+<p class="bigtext">
+This is the second paragraph below the photo. 
+It could be anything you want.
+</p>
+
+<!-- Video -->
+<video id="vid" controls playsinline>
+  <source src="20240111_102330.mp4" type="video/mp4">
+</video>
+
+<p><a href="https://news.google.com/home?hl=en-US&gl=US&ceid=US:en">Google news</a></p>
+
+<!-- Audio -->
+<audio id="bgm" controls>
+  <source src="Yo-Yo Ma.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Button -->
+<p><button id="start">Start show</button></p>
+
+<script>
+const vid = document.getElementById('vid');
+const bgm = document.getElementById('bgm');
+
+document.getElementById('start').addEventListener('click', async () => {
+  try {
+    await vid.play();
+    await bgm.play();
+  } catch (e) {
+    console.log('Play blocked', e);
+  }
+});
+</script>
+
+</body>
+</html>
